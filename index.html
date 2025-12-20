@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elite Events & Catering Hub</title>
+  <!-- CDN imports -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style id="app-style">
+    :root {
+      --emerald: #046B54;
+      --emerald-light: #0A8C72;
+      --gold: #D4AF37;
+      --gold-light: #F0DA8B;
+      --white: #FFFFFF;
+      --off-white: #F8F9FA;
+      --light-gray: #E9ECEF;
+      --dark: #212529;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+      background-color: var(--off-white);
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+    
+    /* Glassmorphism */
+    .glass {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    .glass-dark {
+      background: rgba(4, 107, 84, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Buttons */
+    .btn-gold {
+      background: linear-gradient(145deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      border: none;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-gold:hover, .btn-gold:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4);
+      color: var(--dark);
+    }
+    
+    .btn-emerald {
+      background: linear-gradient(145deg, var(--emerald), var(--emerald-light));
+      color: white;
+      border: none;
+      box-shadow: 0 4px 15px rgba(4, 107, 84, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-emerald:hover, .btn-emerald:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(4, 107, 84, 0.4);
+      color: white;
+    }
+    
+    .glow {
+      position: relative;
+    }
+    
+    .glow::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      right: -5px;
+      bottom: -5px;
+      border-radius: inherit;
+      background: inherit;
+      z-index: -1;
+      opacity: 0;
+      transition: all 0.3s ease;
+      filter: blur(15px);
+    }
+    
+    .glow:hover::after {
+      opacity: 0.7;
+    }
+    
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: background-color 0.3s ease;
+    }
+    
+    .navbar-scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-link {
+      font-weight: 500;
+      color: white;
+      position: relative;
+      padding: 0.5rem 1rem;
+      transition: color 0.3s ease;
+    }
+    
+    .navbar-scrolled .nav-link {
+      color: var(--dark);
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 1rem;
+      right: 1rem;
+      height: 2px;
+      background-color: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+    
+    .nav-link:hover::after, .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    
+    /* Top bar */
+    .top-bar {
+      background-color: var(--emerald);
+      color: white;
+      padding: 0.5rem 0;
+    }
+    
+    .top-bar a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .top-bar a:hover {
+      color: var(--gold-light);
+    }
+    
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      margin-left: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      background-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      position: relative;
+      color: white;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    
+    .hero video, .hero-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4));
+      z-index: -1;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding-top: 4rem;
+    }
+    
+    .hero-content h1 {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    .hero-content p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Highlight Cards */
+    .highlight-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .highlight-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    
+    .highlight-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(145deg, var(--emerald), var(--emerald-light));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 1.5rem;
+    }
+    
+    /* About Section */
+    .about-section {
+      padding: 6rem 0;
+      background-color: white;
+    }
+    
+    .founder-image {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--gold-light);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(var(--emerald), var(--gold));
+      transform: translateX(-50%);
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding: 1rem;
+    }
+    
+    .timeline-marker {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 1.5rem;
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.3);
+    }
+    
+    /* Services & Products */
+    .services-section {
+      padding: 6rem 0;
+      background-color: var(--off-white);
+    }
+    
+    .product-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      position: relative;
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .product-image {
+      height: 250px;
+      width: 100%;
+      object-fit: cover;
+    }
+    
+    .product-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(4, 107, 84, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+    }
+    
+    .product-card:hover .product-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Package Cards */
+    .package-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 1px solid var(--light-gray);
+      position: relative;
+    }
+    
+    .package-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+    
+    .package-header {
+      padding: 1.5rem;
+      color: white;
+      text-align: center;
+    }
+    
+    .silver-header {
+      background: linear-gradient(145deg, #a8a9ad, #c0c0c0);
+    }
+    
+    .gold-header {
+      background: linear-gradient(145deg, var(--gold), var(--gold-light));
+    }
+    
+    .platinum-header {
+      background: linear-gradient(145deg, #737373, #e5e4e2);
+    }
+    
+    .package-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+    
+    .package-popular {
+      position: absolute;
+      top: 0;
+      right: 2rem;
+      background-color: var(--emerald);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      border-radius: 0 0 10px 10px;
+    }
+    
+    /* Gallery */
+    .gallery-section {
+      padding: 6rem 0;
+      background-color: white;
+    }
+    
+    .gallery-filter {
+      margin-bottom: 2rem;
+    }
+    
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      margin: 0 0.25rem;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-btn.active, .filter-btn:hover {
+      background-color: var(--emerald);
+      color: white;
+    }
+    
+    .gallery-item {
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    
+    .gallery-img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover .gallery-img {
+      transform: scale(1.05);
+    }
+    
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    .lightbox.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 80vh;
+    }
+    
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      object-fit: contain;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+    }
+    
+    .lightbox-nav {
+      position: absolute;
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    
+    .lightbox-prev {
+      left: 20px;
+    }
+    
+    .lightbox-next {
+      right: 20px;
+    }
+    
+    /* Testimonials */
+    .testimonials-section {
+      padding: 6rem 0;
+      background: linear-gradient(to right, var(--emerald), var(--emerald-light));
+      color: white;
+    }
+    
+    .testimonial-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      color: var(--dark);
+    }
+    
+    .client-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+    }
+    
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    
+    /* Contact Section */
+    .contact-section {
+      padding: 6rem 0;
+      background-color: var(--off-white);
+      position: relative;
+    }
+    
+    .contact-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://cdn.pixabay.com/photo/2016/11/29/05/45/architecture-1867187_1280.jpg') no-repeat center center;
+      background-size: cover;
+      opacity: 0.2;
+      z-index: 0;
+    }
+    
+    .contact-form {
+      position: relative;
+      z-index: 1;
+      padding: 3rem;
+      border-radius: 15px;
+    }
+    
+    .form-control {
+      background-color: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 0.75rem;
+      transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(4, 107, 84, 0.2);
+      border-color: var(--emerald);
+    }
+    
+    .whatsapp-widget {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 900;
+    }
+    
+    .whatsapp-widget:hover {
+      transform: scale(1.1);
+    }
+    
+    /* Footer */
+    footer {
+      background-color: #192022;
+      color: white;
+      padding: 4rem 0 0;
+    }
+    
+    .footer-heading {
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+    
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+    
+    .footer-social .social-icon {
+      margin-right: 0.5rem;
+      margin-left: 0;
+    }
+    
+    .copyright {
+      background-color: rgba(0, 0, 0, 0.2);
+      padding: 1.5rem 0;
+      margin-top: 3rem;
+    }
+    
+    /* Animations */
+    .fade-in {
+      animation: fadeIn 1s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Catering Slider */
+    .catering-slider {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .slider-container {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    
+    .slider-item {
+      min-width: 100%;
+      padding: 0 15px;
+    }
+    
+    .slider-controls {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .slider-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .slider-dot.active {
+      background-color: var(--gold);
+      transform: scale(1.2);
+    }
+    
+    /* Responsive */
+    @media (max-width: 991.98px) {
+      .hero-content h1 {
+        font-size: 3rem;
+      }
+      
+      .hero-content p {
+        font-size: 1.2rem;
+      }
+      
+      .timeline::before {
+        left: 0;
+      }
+      
+      .timeline-marker {
+        left: 0;
+      }
+      
+      .timeline-content {
+        margin-left: 2rem;
+      }
+    }
+    
+    @media (max-width: 767.98px) {
+      .navbar .nav-link {
+        color: var(--dark);
+      }
+      
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .top-bar {
+        text-align: center;
+      }
+      
+      .top-bar .text-end {
+        text-align: center !important;
+        margin-top: 0.5rem;
+      }
+      
+      .footer-col {
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- WhatsApp Widget -->
+  <div class="whatsapp-widget glow" id="whatsappWidget">
+    <i class="fab fa-whatsapp"></i>
+  </div>
+
+  <!-- Top Bar -->
+  <div class="top-bar d-none d-md-block">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <span><i class="fas fa-phone-alt me-2"></i> +254 712 345 678</span>
+          <span class="ms-3"><i class="far fa-envelope me-2"></i> info@eliteevents.com</span>
+        </div>
+        <div class="col-md-6 text-end">
+          <a href="javascript:void(0)" class="social-icon glow">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="javascript:void(0)" class="social-icon glow">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="javascript:void(0)" class="social-icon glow">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="javascript:void(0)" class="social-icon glow">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg glass">
+    <div class="container">
+      <a class="navbar-brand" href="javascript:void(0)">
+        <h2 class="mb-0 text-white">Elite<span class="text-warning">Events</span></h2>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#gallery">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#testimonials">Testimonials</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a href="javascript:void(0)" class="btn btn-gold btn-sm glow">Book Now</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <video autoplay muted loop>
+      <source src="https://cdn.pixabay.com/vimeo/414754792/elegant-table-27268.mp4?width=1280&hash=973b643a5c9037e8b17a8755497d4a614ec9ae91" type="video/mp4">
+    </video>
+    <img src="https://images.unsplash.com/photo-1729237261091-bae8eba0c60c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHw3fHxFdmVudCUyMEJhY2tncm91bmR8ZW58MHx8fHwxNzYwNjM3MzE2fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Event Background" class="hero-img">
+    <div class="container">
+      <div class="hero-content" data-aos="fade-up" data-aos-delay="300">
+        <h1>We Bring Your Event to Life</h1>
+        <p class="mb-4">Tents, Catering & Décor — Delivered in Style</p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="#services" class="btn btn-gold px-4 py-2 glow">View Packages</a>
+          <a href="#contact" class="btn btn-emerald px-4 py-2 glow">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights Section -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6" data-aos="fade-up">
+          <div class="highlight-card text-center p-4">
+            <div class="highlight-icon">
+              <i class="fas fa-tent"></i>
+            </div>
+            <h5>Event Rentals</h5>
+            <p class="text-muted">Quality tents, chairs, tables & more for events of all sizes.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="highlight-card text-center p-4">
+            <div class="highlight-icon">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <h5>Catering & Cutlery</h5>
+            <p class="text-muted">Premium catering equipment, cutlery and glassware.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="highlight-card text-center p-4">
+            <div class="highlight-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <h5>Decorations & Lighting</h5>
+            <p class="text-muted">Transform any venue with our elegant décor and lighting options.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="highlight-card text-center p-4">
+            <div class="highlight-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <h5>Delivery & Setup</h5>
+            <p class="text-muted">Seamless delivery, professional setup and removal services.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="display-5 fw-bold">About Elite Events</h2>
+        <div class="divider mx-auto my-4" style="width: 80px; height: 3px; background: linear-gradient(to right, var(--emerald), var(--gold));"></div>
+        <p class="lead">Creating Memorable Moments Since 2015</p>
+      </div>
+
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+          <img src="https://cdn.pixabay.com/photo/2017/08/06/12/52/woman-2592247_1280.jpg" alt="Elite Events Story" class="img-fluid rounded-3 shadow">
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <h3 class="mb-4">Our Story</h3>
+          <p>Elite Events began with a simple vision: to create stunning events that leave lasting impressions. What started as a small rental business has grown into Nairobi's premier event planning and catering service.</p>
+          <p>We believe that every event tells a unique story. Whether it's an intimate gathering or a grand celebration, we craft experiences that reflect your vision and exceed your expectations.</p>
+          <p>Our commitment to excellence, attention to detail, and passion for perfection have made us the trusted choice for events that demand the extraordinary.</p>
+        </div>
+      </div>
+
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0" data-aos="fade-left">
+          <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHwyfHxGb3VuZGVyfGVufDB8fHx8MTc2MDU1MDg5N3ww&ixlib=rb-4.1.0&q=80&w=1080" alt="Founder" class="founder-image mx-auto d-block">
+          <h4 class="text-center mt-4">James Mwangi</h4>
+          <p class="text-center text-muted">Founder & CEO</p>
+        </div>
+        <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+          <h3 class="mb-4">Meet the Founder</h3>
+          <p>With over 15 years of experience in the hospitality and events industry, James Mwangi founded Elite Events with a vision to revolutionize the event planning experience in Kenya.</p>
+          <p>"I believe that every celebration deserves to be extraordinary. My team and I work tirelessly to transform venues and create experiences that leave our clients speechless."</p>
+          <p>James's attention to detail and commitment to excellence have established Elite Events as the go-to provider for clients who demand perfection.</p>
+        </div>
+      </div>
+
+      <div class="timeline" data-aos="fade-up">
+        <h3 class="text-center mb-5">Our Journey</h3>
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <div class="timeline-item text-end">
+              <div class="timeline-marker"></div>
+              <h5>2015</h5>
+              <p>Founded as a small tent rental company in Nairobi</p>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="timeline-item">
+              <h5>2017</h5>
+              <p>Expanded services to include catering equipment and decor</p>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="timeline-item text-end">
+              <div class="timeline-marker"></div>
+              <h5>2019</h5>
+              <p>Opened our first showroom and warehouse facility</p>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="timeline-item">
+              <h5>2021</h5>
+              <p>Launched our premium event planning service</p>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="timeline-item text-end">
+              <div class="timeline-marker"></div>
+              <h5>2023</h5>
+              <p>Named "Best Event Services Provider" in Nairobi</p>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="timeline-item">
+              <h5>2025</h5>
+              <p>Expanded operations to cover the entire East African region</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Products -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="display-5 fw-bold">Our Services & Products</h2>
+        <div class="divider mx-auto my-4" style="width: 80px; height: 3px; background: linear-gradient(to right, var(--emerald), var(--gold));"></div>
+        <p class="lead">Everything You Need for a Perfect Event</p>
+      </div>
+
+      <div class="mb-5">
+        <h3 class="mb-4" data-aos="fade-up">Event Rentals</h3>
+        <div class="row">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+            <div class="product-card">
+              <img src="https://images.unsplash.com/photo-1695554477492-303aacd40561?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHwxfHxUZW50JTIwUmVudGFsfGVufDB8fHx8MTc2MDU1MTA2MXww&ixlib=rb-4.1.0&q=80&w=1080" class="product-image" alt="Tent Rental">
+              <div class="p-3">
+                <h5>Luxury Tents</h5>
+                <p class="text-muted">High-quality waterproof tents for all weather conditions</p>
+              </div>
+              <div class="product-overlay">
+                <h5 class="text-white mb-2">Starting from $200</h5>
+                <button class="btn btn-gold">Add to Quote</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="product-card">
+              <img src="https://cdn.pixabay.com/photo/2016/11/18/17/20/chair-1835923_1280.jpg" class="product-image" alt="Chair Rental">
+              <div class="p-3">
+                <h5>Premium Chairs</h5>
+                <p class="text-muted">Elegant chairs for corporate events and weddings</p>
+              </div>
+              <div class="product-overlay">
+                <h5 class="text-white mb-2">Starting from $2 per chair</h5>
+                <button class="btn btn-gold">Add to Quote</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="product-card">
+              <img src="https://images.unsplash.com/photo-1632657583981-938d58b18b09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHw4fHxUYWJsZSUyMFJlbnRhbHxlbnwwfHx8fDE3NjA1NTEyMTZ8MA&ixlib=rb-4.1.0&q=80&w=1080" class="product-image" alt="Table Rental">
+              <div class="p-3">
+                <h5>Banquet Tables</h5>
+                <p class="text-muted">Round and rectangular tables with premium linens</p>
+              </div>
+              <div class="product-overlay">
+                <h5 class="text-white mb-2">Starting from $15 per table</h5>
+                <button class="btn btn-gold">Add to Quote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <h3 class="mb-4" data-aos="fade-up">Catering Equipment</h3>
+        <div class="catering-slider" data-aos="fade-up">
+          <div class="slider-container">
+            <div class="slider-item">
+              <div class="row">
+                <div class="col-md-6">
+                  <img src="https://cdn.pixabay.com/photo/2016/03/27/21/34/restaurant-1284351_1280.jpg" alt="Catering Equipment" class="img-fluid rounded-3 shadow">
+                </div>
+                <div class="col-md-6">
+                  <h4 class="mb-3">Professional Catering Equipment</h4>
+                  <p>Our catering equipment rental service provides everything you need to serve your guests in style. From premium cutlery and glassware to serving dishes and warming stations.</p>
+                  <p>We offer complete setup and collection services, ensuring your event runs smoothly from start to finish.</p>
+                  <a href="javascript:void(0)" class="btn btn-emerald mt-2">View Catering Catalog</a>
+                </div>
+              </div>
+            </div>
+            <div class="slider-item">
+              <div class="row">
+                <div class="col-md-6">
+                  <img src="https://images.unsplash.com/photo-1739636863907-703ee2df2451?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHwzfHxQcmVtaXVtJTIwQ3V0bGVyeXxlbnwwfHx8fDE3NjA1NTEyMzd8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Premium Cutlery" class="img-fluid rounded-3 shadow">
+                </div>
+                <div class="col-md-6">
+                  <h4 class="mb-3">Premium Cutlery & Dinnerware</h4>
+                  <p>Elevate your dining experience with our selection of premium cutlery and dinnerware. We offer various styles to match any event theme.</p>
+                  <p>All items are thoroughly sanitized and professionally presented to ensure your guests enjoy a luxury dining experience.</p>
+                  <a href="javascript:void(0)" class="btn btn-emerald mt-2">View Cutlery Options</a>
+                </div>
+              </div>
+            </div>
+            <div class="slider-item">
+              <div class="row">
+                <div class="col-md-6">
+                  <img src="https://cdn.pixabay.com/photo/2015/11/19/10/38/food-1050813_1280.jpg" alt="Buffet Equipment" class="img-fluid rounded-3 shadow">
+                </div>
+                <div class="col-md-6">
+                  <h4 class="mb-3">Buffet & Display Equipment</h4>
+                  <p>Create an impressive food display with our buffet equipment. From elegant chafing dishes to tiered display stands, we have everything to showcase your culinary creations.</p>
+                  <p>Our team can help you design a layout that optimizes guest flow and highlights your menu items.</p>
+                  <a href="javascript:void(0)" class="btn btn-emerald mt-2">View Buffet Equipment</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-controls">
+            <div class="slider-dot active" data-index="0"></div>
+            <div class="slider-dot" data-index="1"></div>
+            <div class="slider-dot" data-index="2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-center" data-aos="fade-up">Event Packages</h3>
+        <div class="row">
+          <div class="col-lg-4 mb-4" data-aos="fade-up">
+            <div class="package-card">
+              <div class="package-header silver-header">
+                <h4>Silver Package</h4>
+                <h3 class="package-price">KES 140,000</h3>
+                <p class="mb-0">Small gatherings up to 50 people</p>
+              </div>
+              <div class="p-4">
+                <ul class="list-unstyled">
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> 1 Standard tent (10m x 10m)</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> 50 Chairs with covers</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> 5 Round tables with linens</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Basic sound system</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Standard lighting</li>
+                  <li class="mb-3"><i class="fas fa-times text-danger me-2"></i> Decor & flowers</li>
+                  <li class="mb-3"><i class="fas fa-times text-danger me-2"></i> Catering equipment</li>
+                </ul>
+                <button class="btn btn-emerald w-100 mt-3 glow" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Package</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="package-card">
+              <div class="package-popular">Most Popular</div>
+              <div class="package-header gold-header">
+                <h4>Gold Package</h4>
+                <h3 class="package-price">KES 350,000</h3>
+                <p class="mb-0">Weddings & events up to 150 people</p>
+              </div>
+              <div class="p-4">
+                <ul class="list-unstyled">
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> 2 Premium tents (10m x 15m)</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> 150 Chairs with premium covers</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> 15 Round tables with premium linens</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Advanced sound system</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Elegant lighting package</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Basic decor & centerpieces</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Catering equipment (150 pax)</li>
+                </ul>
+                <button class="btn btn-gold w-100 mt-3 glow" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Package</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="package-card">
+              <div class="package-header platinum-header">
+                <h4>Platinum Package</h4>
+                <h3 class="package-price">KES 840,000</h3>
+                <p class="mb-0">Corporate events up to 300 people</p>
+              </div>
+              <div class="p-4">
+                <ul class="list-unstyled">
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> 3 Luxury tents (15m x 20m)</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> 300 Premium chairs with custom covers</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> 30 Round tables with luxury linens</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Premium sound & AV equipment</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Custom lighting design</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Luxury decor & floral arrangements</li>
+                  <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Complete catering setup (300 pax)</li>
+                </ul>
+                <button class="btn btn-emerald w-100 mt-3 glow" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Package</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="display-5 fw-bold">Our Gallery</h2>
+        <div class="divider mx-auto my-4" style="width: 80px; height: 3px; background: linear-gradient(to right, var(--emerald), var(--gold));"></div>
+        <p class="lead">Showcasing Our Finest Events</p>
+      </div>
+
+      <div class="gallery-filter text-center" data-aos="fade-up">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="weddings">Weddings</button>
+        <button class="filter-btn" data-filter="corporate">Corporate</button>
+        <button class="filter-btn" data-filter="birthdays">Birthdays</button>
+        <button class="filter-btn" data-filter="catering">Catering</button>
+      </div>
+
+      <div class="row g-3" id="gallery-container">
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="weddings" data-aos="fade-up">
+          <img src="https://cdn.pixabay.com/photo/2016/11/22/19/05/couple-1850073_1280.jpg" class="gallery-img img-fluid w-100" alt="Wedding Setup">
+        </div>
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="corporate" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHwxNHx8Q29ycG9yYXRlJTIwRXZlbnR8ZW58MHx8fHwxNzYwNTUxMzcyfDA&ixlib=rb-4.1.0&q=80&w=1080" class="gallery-img img-fluid w-100" alt="Corporate Event">
+        </div>
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="birthdays" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1556125574-d7f27ec36a06?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHw5fHxCaXJ0aGRheSUyMFBhcnR5fGVufDB8fHx8MTc2MDU1MTAyOXww&ixlib=rb-4.1.0&q=80&w=1080" class="gallery-img img-fluid w-100" alt="Birthday Party">
+        </div>
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="catering" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1722607380340-6df7fcaa2b81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHw3fHxDYXRlcmluZyUyMERpc3BsYXl8ZW58MHx8fHwxNzYwNTUwOTI2fDA&ixlib=rb-4.1.0&q=80&w=1080" class="gallery-img img-fluid w-100" alt="Catering Display">
+        </div>
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="weddings" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1723832348105-2e69f948135a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHw0fHxXZWRkaW5nJTIwUmVjZXB0aW9ufGVufDB8fHx8MTc2MDU1MTE2NHww&ixlib=rb-4.1.0&q=80&w=1080" class="gallery-img img-fluid w-100" alt="Wedding Reception">
+        </div>
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="corporate" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_1280.jpg" class="gallery-img img-fluid w-100" alt="Corporate Setup">
+        </div>
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="birthdays" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1741969494307-55394e3e4071?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHwxfHxCaXJ0aGRheSUyMERlY29yYXRpb258ZW58MHx8fHwxNzYwNTUxMTAwfDA&ixlib=rb-4.1.0&q=80&w=1080" class="gallery-img img-fluid w-100" alt="Birthday Decoration">
+        </div>
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="catering" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1546567075-d7113bee3c4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHw3fHxDYXRlcmluZyUyMFNlcnZpY2V8ZW58MHx8fHwxNzYwNTUxMzk1fDA&ixlib=rb-4.1.0&q=80&w=1080" class="gallery-img img-fluid w-100" alt="Catering Service">
+        </div>
+        <div class="col-lg-4 col-md-6 gallery-item" data-category="weddings" data-aos="fade-up" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1618283183138-34b8c04e2ce4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NjkwMjR8MHwxfHNlYXJjaHwyfHxXZWRkaW5nJTIwU2V0dXB8ZW58MHx8fHwxNzYwNTUxMTEyfDA&ixlib=rb-4.1.0&q=80&w=1080" class="gallery-img img-fluid w-100" alt="Wedding Setup">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close"><i class="fas fa-times"></i></span>
+    <span class="lightbox-nav lightbox-prev"><i class="fas fa-chevron-left"></i></span>
+    <div class="lightbox-content">
+      <img src="" alt="" class="lightbox-img">
+    </div>
+    <span class="lightbox-nav lightbox-next"><i class="fas fa-chevron-right"></i></span>
+  </div>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials-section">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="display-5 fw-bold text-white">Client Testimonials</h2>
+        <div class="divider mx-auto my-4" style="width: 80px; height: 3px; background: linear-gradient(to right, var(--gold), white);"></div>
+        <p class="lead text-white">What Our Clients Say About Us</p>
+      </div>
+
+      <div class="testimonial-slider" data-aos="fade-up">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <div class="testimonial-card">
+              <div class="d-flex align-items-center mb-4">
+                <img src="https://cdn.pixabay.com/photo/2019/11/03/20/11/portrait-4599553_1280.jpg" alt="Client" class="client-image me-3">
+                <div>
+                  <h5 class="mb-0">Sarah Johnson</h5>
+                  <p class="mb-0 text-muted">Wedding Client</p>
+                </div>
+              </div>
+              <div class="testimonial-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p>"Elite Events made our wedding day absolutely perfect. From the elegant tent setup to the beautiful decor, everything exceeded our expectations. The team was professional and attentive throughout the planning process."</p>
+            </div>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <div class="testimonial-card">
+              <div class="d-flex align-items-center mb-4">
+                <img src="https://cdn.pixabay.com/photo/2017/08/01/01/33/beanie-2562646_1280.jpg" alt="Client" class="client-image me-3">
+                <div>
+                  <h5 class="mb-0">David Maina</h5>
+                  <p class="mb-0 text-muted">Corporate Client</p>
+                </div>
+              </div>
+              <div class="testimonial-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p>"We've used Elite Events for multiple corporate functions and they consistently deliver excellence. Their attention to detail and ability to transform spaces is remarkable. Highly recommend their Platinum package for corporate events."</p>
+            </div>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <div class="testimonial-card">
+              <div class="d-flex align-items-center mb-4">
+                <img src="https://cdn.pixabay.com/photo/2016/11/29/13/14/attractive-1869761_1280.jpg" alt="Client" class="client-image me-3">
+                <div>
+                  <h5 class="mb-0">Linda Wanjiku</h5>
+                  <p class="mb-0 text-muted">Birthday Party</p>
+                </div>
+              </div>
+              <div class="testimonial-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <p>"I planned my husband's surprise 40th birthday party with Elite Events and it was a huge success! The decor was stunning and the equipment was top quality. The delivery team was on time and very helpful. Will definitely use them again."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="contact-bg"></div>
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="display-5 fw-bold">Contact Us</h2>
+        <div class="divider mx-auto my-4" style="width: 80px; height: 3px; background: linear-gradient(to right, var(--emerald), var(--gold));"></div>
+        <p class="lead">Get in Touch to Start Planning Your Event</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-up">
+          <div class="glass-dark contact-form text-white">
+            <h3 class="mb-4">Book Your Event</h3>
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="name" class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="name" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Phone</label>
+                  <input type="tel" class="form-control" id="phone" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="eventType" class="form-label">Event Type</label>
+                  <select class="form-control" id="eventType" required>
+                    <option value="">Select Event Type</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="corporate">Corporate Event</option>
+                    <option value="birthday">Birthday Party</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="date" class="form-label">Event Date</label>
+                  <input type="date" class="form-control" id="date" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="guests" class="form-label">Number of Guests</label>
+                  <input type="number" class="form-control" id="guests" min="10" required>
+                </div>
+                <div class="col-12">
+                  <label for="message" class="form-label">Additional Information</label>
+                  <textarea class="form-control" id="message" rows="4"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-gold w-100 mt-2 glow">Send Inquiry</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="glass p-4 rounded-3 h-100">
+            <h3 class="mb-4">Find Us</h3>
+            <p><i class="fas fa-map-marker-alt me-2 text-emerald"></i> 123 Karen Road, Nairobi, Kenya</p>
+            <p><i class="fas fa-phone-alt me-2 text-emerald"></i> +254 712 345 678</p>
+            <p><i class="fas fa-envelope me-2 text-emerald"></i> info@eliteevents.com</p>
+            <p><i class="fas fa-clock me-2 text-emerald"></i> Monday - Friday: 9am - 6pm<br>Saturday: 10am - 4pm<br>Sunday: Closed</p>
+            
+            <div class="mt-4 rounded-3 overflow-hidden" style="height: 300px;">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63820.48731328511!2d36.74512745024878!3d-1.2768296834203355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1172d84d49a7%3A0xf7cf0254b297924c!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2sus!4v1651996932037!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 footer-col">
+          <h2 class="text-white mb-4">Elite<span class="text-warning">Events</span></h2>
+          <p class="text-white-50">"Creating extraordinary events that leave lasting impressions. From intimate gatherings to grand celebrations, we bring your vision to life with elegance and style."</p>
+        </div>
+        <div class="col-lg-4 footer-col">
+          <h5 class="footer-heading">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 footer-col">
+          <h5 class="footer-heading">Contact Info</h5>
+          <p class="text-white-50 mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Karen Road, Nairobi, Kenya</p>
+          <p class="text-white-50 mb-2"><i class="fas fa-phone-alt me-2"></i> +254 712 345 678</p>
+          <p class="text-white-50 mb-4"><i class="fas fa-envelope me-2"></i> info@eliteevents.com</p>
+          
+          <h5 class="footer-heading">Follow Us</h5>
+          <div class="footer-social mt-3">
+            <a href="javascript:void(0)" class="social-icon glow"><i class="fab fa-facebook-f"></i></a>
+            <a href="javascript:void(0)" class="social-icon glow"><i class="fab fa-instagram"></i></a>
+            <a href="javascript:void(0)" class="social-icon glow"><i class="fab fa-twitter"></i></a>
+            <a href="javascript:void(0)" class="social-icon glow"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copyright text-center">
+      <div class="container">
+        <p class="mb-0 text-white-50">© 2025 Elite Events & Catering. All Rights Reserved.<br>Designed by Shal Rimba — Crafted with Excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content glass-dark text-white">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Book Your Package</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="packageForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="modalName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="modalName" required>
+              </div>
+              <div class="col-md-6">
+                <label for="modalEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="modalEmail" required>
+              </div>
+              <div class="col-md-6">
+                <label for="modalPhone" class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="modalPhone" required>
+              </div>
+              <div class="col-md-6">
+                <label for="modalPackage" class="form-label">Selected Package</label>
+                <select class="form-control" id="modalPackage" required>
+                  <option value="silver">Silver Package</option>
+                  <option value="gold" selected>Gold Package</option>
+                  <option value="platinum">Platinum Package</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="modalDate" class="form-label">Event Date</label>
+                <input type="date" class="form-control" id="modalDate" required>
+              </div>
+              <div class="col-md-6">
+                <label for="modalGuests" class="form-label">Number of Guests</label>
+                <input type="number" class="form-control" id="modalGuests" min="10" required>
+              </div>
+              <div class="col-12">
+                <label for="modalMessage" class="form-label">Special Requirements</label>
+                <textarea class="form-control" id="modalMessage" rows="3"></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-gold glow" id="submitPackage">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script id="app-script">
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+
+    // Navbar scroll behavior
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        navbar.classList.add('navbar-scrolled');
+      } else {
+        navbar.classList.remove('navbar-scrolled');
+      }
+    });
+
+    // Smooth scrolling for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          
+          // Update active nav link
+          document.querySelectorAll('.nav-link').forEach(navLink => {
+            navLink.classList.remove('active');
+          });
+          this.classList.add('active');
+        }
+      });
+    });
+
+    // Catering Slider
+    const sliderContainer = document.querySelector('.slider-container');
+    const sliderDots = document.querySelectorAll('.slider-dot');
+    let currentSlide = 0;
+
+    sliderDots.forEach(dot => {
+      dot.addEventListener('click', function() {
+        const index = parseInt(this.dataset.index);
+        goToSlide(index);
+      });
+    });
+
+    function goToSlide(index) {
+      currentSlide = index;
+      sliderContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+      
+      // Update active dot
+      sliderDots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    // Auto slide the catering slider
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % 3;
+      goToSlide(currentSlide);
+    }, 5000);
+
+    // Gallery Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const filter = this.dataset.filter;
+        
+        // Update active button
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Filter gallery items
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.querySelector('.lightbox-img');
+    const lightboxClose = document.querySelector('.lightbox-close');
+    const lightboxPrev = document.querySelector('.lightbox-prev');
+    const lightboxNext = document.querySelector('.lightbox-next');
+    
+    let currentImageIndex = 0;
+    const galleryImages = document.querySelectorAll('.gallery-img');
+
+    galleryImages.forEach((img, index) => {
+      img.addEventListener('click', function() {
+        lightbox.classList.add('show');
+        lightboxImg.src = this.src;
+        currentImageIndex = index;
+      });
+    });
+
+    lightboxClose.addEventListener('click', function() {
+      lightbox.classList.remove('show');
+    });
+
+    lightboxPrev.addEventListener('click', function() {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      lightboxImg.src = galleryImages[currentImageIndex].src;
+    });
+
+    lightboxNext.addEventListener('click', function() {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      lightboxImg.src = galleryImages[currentImageIndex].src;
+    });
+
+    // Close lightbox with ESC key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('show')) {
+        lightbox.classList.remove('show');
+      }
+    });
+
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // In a real implementation, we'd send this data to a server
+      alert('Thank you for your inquiry! Our team will contact you shortly.');
+      this.reset();
+    });
+
+    document.getElementById('submitPackage').addEventListener('click', function() {
+      // In a real implementation, we'd send this data to a server
+      alert('Thank you for booking! We will confirm your reservation within 24 hours.');
+      document.getElementById('packageForm').reset();
+      
+      // Close the modal
+      const bookingModal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+      bookingModal.hide();
+    });
+
+    // WhatsApp widget functionality
+    document.getElementById('whatsappWidget').addEventListener('click', function() {
+      // In a real implementation, this would open a WhatsApp chat
+      alert('This would open a WhatsApp chat with our customer service team.');
+    });
+  </script>
+</body>
+</html>
